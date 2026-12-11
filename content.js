@@ -1,12 +1,11 @@
 // ============================================================================
-// URL RAW DE TU REPOSITORIO EN GITHUB
+// URL DE TU REPOSITORIO EN GITHUB PAGES
 // ============================================================================
-const GITHUB_CONFIG_URL = "https://raw.githubusercontent.com/JuaniNunez/Extension-Alephoo-Laboratorios-y-Estudios/main/config.json";
+const GITHUB_CONFIG_URL = "https://juaninunez.github.io/Extension-Alephoo-Laboratorios-y-Estudios/config.json";
 
 const STORAGE_KEY_CONFIG = "cepem_config_remota_v1";
 const STORAGE_KEY_PROFESIONAL = "cepem_profesional_activo";
 
-// Respaldo mínimo en caso de primer arranque sin internet
 const CONFIG_FALLBACK = {
   estudiosGenerales: ["Hemograma", "Glucemia", "Uremia", "Creatininemia", "Orina Completa"],
   plantillas: {},
@@ -20,7 +19,7 @@ try {
 } catch (e) {}
 
 // ============================================================================
-// UTILIDADES GENERALES
+// UTILIDADES GENERALES Y LOCALIZACIÓN DE CAMPO DE PRESCRIPCIÓN
 // ============================================================================
 function escribirEnFramework(elemento, texto) {
   const prototipo = elemento.tagName === "TEXTAREA"
@@ -39,6 +38,22 @@ function normalizarTexto(str) {
     .replace(/\s+/g, " ")
     .toLowerCase()
     .trim();
+}
+
+function buscarCampoPrescripcion() {
+  const textareas = Array.from(document.querySelectorAll("textarea"));
+  for (const ta of textareas) {
+    if (ta.offsetParent === null) continue;
+    const ph = normalizarTexto(ta.getAttribute("placeholder") || "");
+    if (ph.includes("detalle de la prescripcion") || ph.includes("prescripcion")) {
+      return ta;
+    }
+    const contenedor = ta.closest("div");
+    if (contenedor && normalizarTexto(contenedor.textContent).includes("prescripcion")) {
+      return ta;
+    }
+  }
+  return null;
 }
 
 // ============================================================================
@@ -73,7 +88,8 @@ try {
 
 const TEXTOS_IGNORADOS = new Set([
   "atencion medica", "historia clinica", "resumen del dia",
-  "mis horarios", "buscar turno disponible", "cepem consultorios medicos", "indicaciones medicas"
+  "mis horarios", "buscar turno disponible", "cepem consultorios medicos",
+  "indicaciones medicas", "datos del prescriptor", "datos del paciente"
 ]);
 
 function esNombreProfesionalValido(texto) {
@@ -319,8 +335,8 @@ function renderizarBotonesParaProfesional() {
 }
 
 function insertarPlantillaSinNumerar(btnCfg) {
-  const campoPrescripcion = document.querySelector('textarea[placeholder*="detalle de la prescripción"]');
-  if (!campoPrescripcion || campoPrescripcion.offsetParent === null) {
+  const campoPrescripcion = buscarCampoPrescripcion();
+  if (!campoPrescripcion) {
     alert("No se encontró el campo de prescripción / indicaciones activo en pantalla.");
     return;
   }
@@ -390,8 +406,8 @@ document.getElementById("lab-insertar").onclick = () => {
   if (otros) lineas.push("Observaciones: " + otros);
   const bloqueLab = lineas.join("\n");
 
-  const campoPrescripcion = document.querySelector('textarea[placeholder*="detalle de la prescripción"]');
-  if (!campoPrescripcion || campoPrescripcion.offsetParent === null) {
+  const campoPrescripcion = buscarCampoPrescripcion();
+  if (!campoPrescripcion) {
     alert("No se encontró el campo 'Prescripción' activo en pantalla.");
     return;
   }
@@ -409,13 +425,11 @@ document.getElementById("lab-insertar").onclick = () => {
 // ============================================================================
 sincronizarConfigDesdeGitHub();
 
-const observador = new MutationObserver(() => {
+function sincronizarInterfaz() {
   detectarProfesionalEnPantalla();
 
-  const campoPrescripcion = document.querySelector('textarea[placeholder*="detalle de la prescripción"]');
-  const recetaVisible = campoPrescripcion && campoPrescripcion.offsetParent !== null;
-
-  if (recetaVisible) {
+  const campoPrescripcion = buscarCampoPrescripcion();
+  if (campoPrescripcion) {
     renderizarBotonesParaProfesional();
     if (!document.getElementById("cepem-botones-inline")) {
       campoPrescripcion.parentNode.insertBefore(contenedorBotonesReceta, campoPrescripcion);
@@ -426,6 +440,8 @@ const observador = new MutationObserver(() => {
     modal.style.display = "none";
     tooltipPlantilla.style.display = "none";
   }
-});
+}
 
+const observador = new MutationObserver(sincronizarInterfaz);
 observador.observe(document.body, { childList: true, subtree: true, attributes: true });
+setInterval(sincronizarInterfaz, 1000);
