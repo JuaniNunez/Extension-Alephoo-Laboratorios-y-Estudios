@@ -1,5 +1,5 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "estudiosGenerales": [
     "Ac antitransglutaminasa IgA",
     "Ac antitransglutaminasa IgG",
@@ -255,8 +255,9 @@
         "prueba",
         "profesionales"
       ],
-      "tipo": "oftalmologia",
-      "ocultarGeneral": true
+      "plantilla": "fernandez_marcela",
+      "oftalmologia": true,
+      "ocultarGeneral": false
     },
     {
       "id": "cepeda-barbara",
