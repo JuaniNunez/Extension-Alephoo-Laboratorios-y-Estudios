@@ -1,5 +1,5 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "estudiosGenerales": [
     "Ac antitransglutaminasa IgA",
     "Ac antitransglutaminasa IgG",
@@ -210,12 +210,12 @@
       {
         "titulo": "Solo Cerca",
         "icono": "📖",
-        "encabezado": "Solo cerca",
+        "encabezado": "Solo cercaZ",
         "color": "#0284c7"
       }
     ],
     "checkboxes": [
-      "Bifocales",
+      "BifocalesA",
       "Multifocales"
     ],
     "campos": {
