@@ -1,5 +1,5 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "estudiosGenerales": [
     "Ac antitransglutaminasa IgA",
     "Ac antitransglutaminasa IgG",
@@ -214,7 +214,7 @@
         "color": "#0284c7"
       },
       {
-        "titulo": "Lejos y Cerca",
+        "titulo": "Lejos y Cerca55",
         "icono": "👓",
         "encabezado": "Lejos y Cerca",
         "color": "#0369a1",
