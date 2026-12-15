@@ -1,5 +1,5 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "estudiosGenerales": [
     "Ac antitransglutaminasa IgA",
     "Ac antitransglutaminasa IgG",
@@ -202,7 +202,7 @@
   "plantillas": {
     "fernandez_marcela": [
       {
-        "titulo": "Laboratorios8",
+        "titulo": "Laboratorios",
         "icono": "🧪",
         "encabezado": "Solicito Laboratorio:",
         "items": [
