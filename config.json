@@ -1,5 +1,5 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "estudiosGenerales": [
     "Ac antitransglutaminasa IgA",
     "Ac antitransglutaminasa IgG",
@@ -208,7 +208,7 @@
         "color": "#0d6efd"
       },
       {
-        "titulo": "Solo CercaZ",
+        "titulo": "Solo Cerca",
         "icono": "📖",
         "encabezado": "Solo cerca",
         "color": "#0284c7"
