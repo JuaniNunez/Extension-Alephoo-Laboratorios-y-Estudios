@@ -208,14 +208,14 @@
         "color": "#0d6efd"
       },
       {
-        "titulo": "Solo Cerca",
+        "titulo": "Solo CercaZ",
         "icono": "📖",
-        "encabezado": "Solo cercaZ",
+        "encabezado": "Solo cerca",
         "color": "#0284c7"
       }
     ],
     "checkboxes": [
-      "BifocalesA",
+      "Bifocales",
       "Multifocales"
     ],
     "campos": {
